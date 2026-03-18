@@ -46,6 +46,12 @@ regression.fit(X_train, y_train)
 pred = regression.predict(X_test)
 print(pred)
 
+from sklearn.metrics import r2_score
+score = r2_score(y_test, pred)
+print("The r^2 score is: ", score)
+
+# If r2_score is 0 - then Same as predicting mean (useless model), 1 - Perfect prediction, <0 - Worse than mean (your model is garbage)
+
 import seaborn as sns
 sns.displot(pred - y_test, kde = True)
 plt.title("Linear Model distribution")
